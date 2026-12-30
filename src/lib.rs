@@ -61,6 +61,11 @@ pub enum Tee {
     #[strum(to_string = "nvidia-dpu", serialize = "nvidiadpu")]
     NvidiaDpu,
 
+    /// RISC-V Confidential VM Extension (CoVE)
+    #[serde(rename = "riscv-cove")]
+    #[strum(serialize = "riscv-cove")]
+    RiscvCove,
+
     // Trusted Platform Module
     #[strum(serialize = "tpm")]
     Tpm,
@@ -641,6 +646,7 @@ mod tests {
         assert_eq!(Tee::Se.as_ref(), "se");
         assert_eq!(Tee::HygonDcu.as_ref(), "hygondcu");
         assert_eq!(Tee::NvidiaDpu.as_ref(), "nvidia-dpu");
+        assert_eq!(Tee::RiscvCove.as_ref(), "riscv-cove");
         assert_eq!(Tee::Tpm.as_ref(), "tpm");
         assert_eq!(Tee::Sample.as_ref(), "sample");
         assert_eq!(Tee::SampleDevice.as_ref(), "sampledevice");
@@ -663,6 +669,7 @@ mod tests {
         assert_eq!(Tee::from_str("hygondcu").unwrap(), Tee::HygonDcu);
         assert_eq!(Tee::from_str("nvidia-dpu").unwrap(), Tee::NvidiaDpu);
         assert_eq!(Tee::from_str("nvidiadpu").unwrap(), Tee::NvidiaDpu);
+        assert_eq!(Tee::from_str("riscv-cove").unwrap(), Tee::RiscvCove);
         assert_eq!(Tee::from_str("tpm").unwrap(), Tee::Tpm);
         assert_eq!(Tee::from_str("sample").unwrap(), Tee::Sample);
         assert_eq!(Tee::from_str("sampledevice").unwrap(), Tee::SampleDevice);
@@ -678,5 +685,10 @@ mod tests {
         // "nvidiadpu" is accepted as a deserialization alias
         let deserialized: Tee = serde_json::from_str("\"nvidiadpu\"").unwrap();
         assert_eq!(deserialized, Tee::NvidiaDpu);
+
+        let serialized = serde_json::to_string(&Tee::RiscvCove).unwrap();
+        assert_eq!(serialized, "\"riscv-cove\"");
+        let deserialized: Tee = serde_json::from_str(&serialized).unwrap();
+        assert_eq!(deserialized, Tee::RiscvCove);
     }
 }
